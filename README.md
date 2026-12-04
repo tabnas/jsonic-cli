@@ -4,6 +4,7 @@
 [![npm](https://tabnas.github.io/status/badges/jsonic-cli-npm.svg)](https://www.npmjs.com/package/@tabnas/jsonic-cli)
 [![CI](https://github.com/tabnas/jsonic-cli/actions/workflows/ci.yml/badge.svg)](https://github.com/tabnas/jsonic-cli/actions/workflows/ci.yml)
 [![go](https://tabnas.github.io/status/badges/jsonic-cli-go.svg)](https://pkg.go.dev/github.com/tabnas/jsonic-cli/go)
+[![crates.io](https://tabnas.github.io/status/badges/jsonic-cli-crate.svg)](https://crates.io/crates/tabnas-jsonic-cli)
 [![tabnas standard](https://tabnas.github.io/status/badges/jsonic-cli-standard.svg)](https://tabnas.github.io/status/)
 <!-- /tabnas-badges -->
 
