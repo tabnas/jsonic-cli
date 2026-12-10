@@ -34,8 +34,8 @@ the live file.
 ## What still lives here
 
 - **`rust/run.sh`** is the Rust gate itself, over the `rs/` crate on the
-  MSRV toolchain. `.github/workflows/rust.yml` runs it with the sibling
-  checkouts the crate's path dependencies need, standalone rather than
+  MSRV toolchain. `.github/workflows/rust.yml` runs it with every crate
+  from crates.io and no other repository cloned, standalone rather than
   as an arm of `ci.yml`, because `ci.yml` calls the org-shared polyglot
   workflow and that takes no Rust input. `make test-rs` is the fast
   local loop and `bash ci/rust/run.sh` is the identical full gate.

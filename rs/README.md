@@ -193,14 +193,9 @@ Both entries are needed for the plugin example above: a crate's
 dependencies are not passed on to its dependents, so `tabnas-jsonic-cli`
 alone does not put `tabnas` in the extern prelude.
 
-In this repository the crates it depends on are taken by path from
-sibling checkouts instead, so clone
-`https://github.com/tabnas/parser`, `https://github.com/tabnas/jsonic`,
-`https://github.com/tabnas/json` and `https://github.com/tabnas/debug`
-next to it. The test suite additionally needs
-`https://github.com/tabnas/support` beside the repository, for the shared
-fixture runner. The release workflow swaps those paths for crates.io
-versions when it publishes this crate.
+In this repository the crates it depends on are taken from crates.io
+too, at the versions its `Cargo.lock` records, and the test suite takes
+the shared fixture runner, `tabnas-support`, the same way.
 
 ## Differences from the canonical TypeScript
 
@@ -230,7 +225,7 @@ of it:
 ## Build and test
 
 The engine, the grammars, the debug plugin and the fixture runner are all
-path dependencies on sibling checkouts, so there is nothing to fetch:
+published crates, at the versions `Cargo.lock` records:
 
 ```bash
 cargo test --all-targets

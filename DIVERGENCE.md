@@ -319,20 +319,20 @@ the canonical `run()` from a build of `ts/src/jsonic-cli.ts` and the
 Rust binary each print `{"a":true,"b":1}`. The register row is gone with
 the divergence, which is what the register is for.
 
-**Which parser a build resolves decides what it prints.** CI, and a dev
-checkout that admin's `scripts/link.sh` has wired, resolve `parser/go`
-through a `go.work` onto a sibling checkout, not through `go/go.mod`, and
-CI clones that closure at `main`,
-which carries the repair — that is the environment this register is
-measured in. `go/go.mod` still requires `parser/go v0.9.0`, so a
-`GOWORK=off` build, the published-dependency check in `AGENTS.md`, still
-prints the old `{"a":"true","b":1}`. That pin cannot move on its own:
+**Which parser a build resolves decides what it prints.** Until
+10 December 2026 CI, like a dev checkout that admin's `scripts/link.sh`
+has wired, resolved `parser/go` through a `go.work` onto a sibling
+checkout cloned at `main`, which carried the repair, while `go/go.mod`
+required `parser/go v0.9.0`, so a `GOWORK=off` build, the
+published-dependency check in `AGENTS.md`, printed the old
+`{"a":"true","b":1}`. That pin could not move on its own:
 `jsonic/go v0.6.6` does not compile against `parser/go v0.11.1`
 (`unknown field SI in struct literal of type Point`, from the `Site`
-rename in `parser go/v0.10.0`), so it moves when a `jsonic/go` built on
-that parser is published. Until then this input is not a `test/spec/`
-row: everything in that directory has to pass in every runtime, in both
-environments.
+rename in `parser go/v0.10.0`). `go/go.mod` now requires
+`parser/go v0.12.22` and `jsonic/go v0.7.12`, and CI builds against
+those published releases with no `go.work`: on 10 December 2026
+`GOWORK=off go run ./cmd/jsonic -o value.def.foo.val=1 a:true,b:foo`
+printed `{"a":true,"b":1}`. This input is not a `test/spec/` row yet.
 
 ## A source with no value in it
 

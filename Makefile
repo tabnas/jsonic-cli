@@ -2,11 +2,12 @@
 # implementations of the jsonic CLI. ts/ is canonical; go/ and rs/ track
 # it.
 #
-# TypeScript and Go build against the published @tabnas siblings (jsonic,
-# parser, json, debug) from npm and the Go proxy; admin/scripts/link.sh can
-# point them at local checkouts instead (node_modules symlinks + a go.work
-# one level up). The Rust side resolves them as path dependencies on
-# sibling checkouts (rs/Cargo.toml).
+# Every port builds against the published @tabnas releases (jsonic,
+# parser, json, debug): TypeScript from npm, Go from the Go proxy and Rust
+# from crates.io, at the versions the manifests and lockfiles name, as CI
+# does. For local work only, admin/scripts/link.sh can point the
+# TypeScript and Go sides at local checkouts instead (node_modules
+# symlinks + a go.work one level up); that wiring is never committed.
 
 .PHONY: all build test clean build-ts build-go build-rs test-ts test-go test-rs \
         clean-ts clean-go clean-rs publish-ts publish-go version-rs tags-go reset \
