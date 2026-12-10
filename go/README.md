@@ -16,10 +16,11 @@ binaries can register more via `cli.RegisterPlugin` before calling
 
 ## Build & run
 
-[`go.mod`](go.mod) requires the `@tabnas` Go siblings (`jsonic`, `parser`,
+[`go.mod`](go.mod) requires the `@tabnas` Go modules (`jsonic`, `parser`,
 `debug`, `json`) at published versions, which `go build` fetches from the
-module proxy; a `go.work` one level up, written by `scripts/link.sh`,
-points them at local checkouts instead. Then:
+module proxy, as CI does; a `go.work` one level up, written by
+`scripts/link.sh` for local work, points them at local checkouts instead,
+and no commit carries one. Then:
 
 ```bash
 cd go

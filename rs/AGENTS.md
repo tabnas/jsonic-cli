@@ -158,8 +158,9 @@ the lock; the TypeScript and Go sites are the release orchestrator's.
 ## House rules
 
 - **Never edit a sibling repository.** The engine, the grammars, the
-  debug plugin and the fixture runner are path dependencies on checkouts
-  beside this one. A defect found in one of them is reported there, and
+  debug plugin and the fixture runner are crates.io releases, at the
+  versions `Cargo.lock` records, and a fix in one of them reaches this
+  crate by its release. A defect found in one of them is reported there, and
   worked around here only where the workaround is small and explained,
   as `src/merge.rs` is.
 - `export CARGO_BUILD_JOBS=2 CARGO_TERM_COLOR=never`, and run one cargo
